@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電子零件計算機 | 專業工程工具</title>
+  <meta name="description" content="純前端模組化電子零件計算機，支援電阻色碼（4/5/6環）雙向計算、陶瓷電容代碼換算，具備即時 SVG 視覺化與工程級數值解析。">
+  <meta name="theme-color" content="#f7f4ec">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 手機版側邊欄背景遮罩 -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- 左側固定導覽選單 (Sidebar) -->
+    <aside id="app-sidebar" class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <line x1="9" y1="1" x2="9" y2="4"></line>
+            <line x1="15" y1="1" x2="15" y2="4"></line>
+            <line x1="9" y1="20" x2="9" y2="23"></line>
+            <line x1="15" y1="20" x2="15" y2="23"></line>
+            <line x1="20" y1="9" x2="23" y2="9"></line>
+            <line x1="20" y1="14" x2="23" y2="14"></line>
+            <line x1="1" y1="9" x2="4" y2="9"></line>
+            <line x1="1" y1="14" x2="4" y2="14"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">電子零件計算機</h1>
+          <span class="brand-version">Modular SPA v1.0</span>
+        </div>
+      </div>
+
+      <!-- 動態註冊模組導覽清單 -->
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <!-- 由 main.js 依據 App.modules 動態生成 -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>純前端架構 • 零儲存</span>
+        <span class="badge-pure-fe">Pure FE</span>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區域 (Main Content Area) -->
+    <div class="app-main">
+      <!-- 頂部標題與狀態列 -->
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="切換導航選單">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="header-titles">
+            <h2 id="header-title" class="header-title">計算模組載入中...</h2>
+            <p id="header-subtitle" class="header-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>即時動態計算</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 模組畫面掛載主容器 -->
+      <main id="main-content" class="app-content">
+        <!-- 由各模組之 mount() 動態渲染 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 共用工具庫 -->
+  <script src="js/utils/unitConverter.js"></script>
+  <script src="js/utils/colorCodeData.js"></script>
+
+  <!-- 應用程式核心控制器與模組註冊表 -->
+  <script src="js/main.js"></script>
+
+  <!-- 計算模組（未來擴充只需新增模組 JS 檔案並於此引入） -->
+  <script src="js/modules/resistor.js"></script>
+  <script src="js/modules/capacitor.js"></script>
+
+  <!-- 應用程式啟動初始化 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 啟動主應用程序與模組選單
+      window.App.init();
+    });
+  </script>
+</body>
+</html>
