@@ -186,6 +186,35 @@ const ResistorColorData = {
   // 依溫度係數反查顏色物件
   getColorByTempCoef(ppm) {
     return this.colors.find(c => c.tempCoef === ppm) || null;
+  },
+
+  // 電感專用公差對照表 (遵循 EIA-RS-279 / MIL-C-15305 色碼電感標準)
+  // 黑: ±20% (M), 棕: ±1% (F), 紅: ±2% (G), 金: ±5% (J), 銀: ±10% (K)
+  inductorTolerances: [
+    { colorId: 'gold', tolerance: 5, letter: 'J', name: '金', desc: '±5% (J)' },
+    { colorId: 'silver', tolerance: 10, letter: 'K', name: '銀', desc: '±10% (K - 最常用)' },
+    { colorId: 'black', tolerance: 20, letter: 'M', name: '黑', desc: '±20% (M)' },
+    { colorId: 'brown', tolerance: 1, letter: 'F', name: '棕', desc: '±1% (F - 精密)' },
+    { colorId: 'red', tolerance: 2, letter: 'G', name: '紅', desc: '±2% (G)' }
+  ],
+
+  // 取得可用於電感誤差的顏色清單
+  getInductorToleranceColors() {
+    return this.inductorTolerances.map(item => {
+      const colorObj = this.getColorById(item.colorId);
+      return {
+        ...colorObj,
+        tolerance: item.tolerance,
+        letter: item.letter,
+        desc: item.desc
+      };
+    });
+  },
+
+  // 依電感公差反查顏色物件
+  getColorByInductorTolerance(tol) {
+    const item = this.inductorTolerances.find(t => Math.abs(t.tolerance - tol) < 0.01);
+    return item ? this.getColorById(item.colorId) : this.getColorById('silver');
   }
 };
 
