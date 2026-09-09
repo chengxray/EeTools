@@ -137,19 +137,19 @@ git init -b main
 git add .
 git commit -m "feat: initial commit for electronic component calculator"
 
-# 3. 關聯到您的 GitHub 儲存庫 (請將 YOUR_USERNAME 與 REPO_NAME 換成您的)
-git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
+# 3. 關聯到您的 GitHub 儲存庫
+git remote add origin https://github.com/chengxray/EeTools.git
 
 # 4. 推送到 GitHub
 git push -u origin main
 ```
 
 ### 2. 開啟 GitHub Pages 免費線上網頁
-1. 進入您在 GitHub 的專案頁面。
+1. 進入您在 GitHub 的專案頁面：[https://github.com/chengxray/EeTools](https://github.com/chengxray/EeTools)
 2. 點擊頂部 **Settings**。
 3. 在左側選單點選 **Pages**。
 4. 在 **Build and deployment** 下的 **Branch** 選擇 `main`，資料夾選擇 `/ (root)`，點擊 **Save**。
-5. 稍等約 1 分鐘，GitHub 會生成公開專屬網址（例如：`https://YOUR_USERNAME.github.io/REPO_NAME/`），任何人即可在手機或電腦直接開啟使用！
+5. 稍等約 1 分鐘，GitHub 會生成公開專屬網址（例如：`https://chengxray.github.io/EeTools/`），任何人即可在手機或電腦直接開啟使用！
 
 ---
 
