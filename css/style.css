@@ -1636,6 +1636,890 @@ html, body {
 }
 
 /* ==========================================================================
+   6.8 BJT / MOSFET 放大器互動分析與模擬模組 (Transistor Amplifier Module)
+   ========================================================================== */
+.amp-module-card {
+  padding: 22px;
+  gap: 20px;
+}
+
+/* 頂部組態選擇列 */
+.amp-selector-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  background: #f5efe4;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.amp-family-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amp-family-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.amp-topo-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.amp-topo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition-normal);
+}
+
+.amp-topo-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #fdfaf4;
+  transform: translateY(-1px);
+}
+
+.amp-topo-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(180, 83, 9, 0.25);
+}
+
+.amp-topo-btn .topo-code {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.amp-topo-btn .topo-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.amp-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 組態標題橫幅 */
+.amp-topo-banner {
+  background: #fbf8f1;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amp-banner-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.amp-banner-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.amp-family-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.amp-family-badge.badge-bjt {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.amp-family-badge.badge-mos {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.amp-topo-name {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.amp-topo-en {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.amp-topo-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.amp-banner-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.amp-meta-pill {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.pill-phase.is-inv {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: #fecdd3;
+}
+
+.pill-phase.is-noninv {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.pill-region.status-ok {
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--accent-emerald);
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+.pill-region.status-warn {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.pill-region.status-error {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--accent-rose);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.amp-terminal-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-medium);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.amp-terminal-strip strong {
+  color: var(--text-main);
+}
+
+/* 電路圖與小訊號圖展示卡片 */
+.amp-diagrams-card {
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.amp-diagrams-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.amp-view-pills {
+  display: inline-flex;
+  background: #efe8da;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  gap: 4px;
+}
+
+.amp-view-btn {
+  padding: 5px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.amp-view-btn:hover {
+  color: var(--text-main);
+}
+
+.amp-view-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+}
+
+/* 旁路電容切換開關 */
+.amp-bypass-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+  background: #fbf8f1;
+  border: 1px solid var(--border-medium);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.amp-bypass-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.amp-bypass-toggle .toggle-track {
+  width: 34px;
+  height: 18px;
+  background: #cbd5e1;
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.amp-bypass-toggle .toggle-thumb {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.amp-bypass-toggle input:checked + .toggle-track {
+  background: var(--accent-emerald);
+}
+
+.amp-bypass-toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(16px);
+}
+
+.amp-bypass-toggle strong {
+  color: var(--text-main);
+}
+
+.amp-diagrams-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.amp-diagrams-grid.mode-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.amp-diagrams-grid.mode-schematic {
+  grid-template-columns: 1fr;
+}
+
+.amp-diagrams-grid.mode-schematic #amp-pane-smallsignal {
+  display: none;
+}
+
+.amp-diagrams-grid.mode-small-signal {
+  grid-template-columns: 1fr;
+}
+
+.amp-diagrams-grid.mode-small-signal #amp-pane-schematic {
+  display: none;
+}
+
+.amp-svg-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: #fcfaf5;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.amp-schematic-svg {
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  display: block;
+}
+
+/* 互動放大模擬兩欄網格 */
+.amp-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.92fr) minmax(380px, 1.25fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.amp-controls-card,
+.amp-scope-card,
+.amp-info-card {
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.amp-mini-btn {
+  background: #f5efe4;
+  border: 1px solid var(--border-medium);
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.amp-mini-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #fdfaf4;
+}
+
+.amp-presets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.amp-preset-btn {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  padding: 5px 10px;
+}
+
+.amp-sliders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.amp-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.slider-row-head label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.slider-val-readout {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: #fdf6ec;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid #f5dec0;
+}
+
+.amp-range-input {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 6px;
+  cursor: pointer;
+}
+
+.amp-signal-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  justify-content: space-between;
+}
+
+.amp-opt-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.amp-opt-group .opt-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.radio-pill-group.compact {
+  padding: 3px;
+}
+
+.radio-pill-group.compact .radio-pill span {
+  padding: 4px 11px;
+  font-size: 0.76rem;
+}
+
+/* 示波器區與診斷橫幅 */
+.amp-scope-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+.amp-scope-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.amp-clip-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.amp-clip-badge.badge-ok {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.amp-clip-badge.badge-warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.amp-clip-badge.badge-err {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.amp-diag-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.amp-diag-banner.diag-ok {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.amp-diag-banner.diag-warn {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.amp-diag-banner.diag-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+/* 核心 AC 指標網格 */
+.amp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.amp-metric-box {
+  background: #f9f5ec;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.amp-metric-box.primary-metric {
+  background: #fdf6ec;
+  border-color: #e6c69c;
+}
+
+.amp-metric-box .metric-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.amp-metric-box .metric-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.amp-metric-box.primary-metric .metric-value {
+  color: var(--primary);
+}
+
+.amp-metric-box .metric-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* DC Q-Point 晶片條 */
+.amp-qpoint-panel {
+  background: #faf7f0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qpoint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.qpoint-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.qpoint-chip {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+}
+
+.qchip-key {
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.qchip-val {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* 特性評級與公式推導兩欄 */
+.amp-details-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(340px, 1.3fr);
+  gap: 18px;
+}
+
+.amp-ratings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amp-rating-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rating-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.83rem;
+}
+
+.rating-name {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.rating-level-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: #fdf6ec;
+  border: 1px solid #f0d7b5;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.rating-bar-track {
+  height: 7px;
+  background: #efe8da;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d97706, #b45309);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.rating-note {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.amp-formulas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amp-formula-item {
+  background: #fbf8f1;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.formula-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.formula-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(180, 83, 9, 0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.formula-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.formula-expr {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.formula-result {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+/* 優缺點與避坑指南兩欄 */
+.amp-knowledge-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+.amp-procon-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.procon-col h5 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pro-col h5 {
+  color: var(--accent-emerald);
+}
+
+.con-col h5 {
+  color: #b45309;
+}
+
+.procon-col ul {
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.amp-apps-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.apps-mini-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.amp-pitfalls-card {
+  height: 100%;
+}
+
+/* 六大組態橫向特性總表 */
+.amp-matrix-section {
+  background: #fbf8f1;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amp-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amp-section-head h4 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.amp-matrix-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+.amp-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 720px;
+}
+
+.amp-matrix-table th {
+  background: #f4efe4;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-medium);
+  white-space: nowrap;
+}
+
+.amp-matrix-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.amp-matrix-row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.amp-matrix-row:hover {
+  background: #fbf8f0;
+}
+
+.amp-matrix-row.active-row {
+  background: #fef3c7;
+}
+
+.amp-matrix-row.active-row td {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* ==========================================================================
    7. 響應式佈局 (Responsive Design - RWD)
    ========================================================================== */
 @media (max-width: 900px) {
@@ -1656,6 +2540,14 @@ html, body {
   }
 
   .ic-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amp-selector-bar,
+  .amp-diagrams-grid.mode-split,
+  .amp-sim-grid,
+  .amp-details-grid,
+  .amp-knowledge-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1696,6 +2588,18 @@ html, body {
 
   .ic-table-scroll-wrap {
     max-height: 320px;
+  }
+
+  .amp-module-card {
+    padding: 14px;
+  }
+
+  .amp-procon-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .qpoint-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>電子零件計算機 | 專業工程工具</title>
-  <meta name="description" content="純前端模組化電子零件計算機，支援電阻色碼（4/5/6環）雙向計算、陶瓷電容代碼換算，具備即時 SVG 視覺化與工程級數值解析。">
+  <meta name="description" content="純前端模組化電子零件計算機，支援電阻色碼、陶瓷電容、電感色碼、LED 限流電阻、BJT/MOSFET 六大放大器電路圖與小訊號波形模擬、常見 IC 腳位速查與避坑指南。">
   <meta name="theme-color" content="#f7f4ec">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +88,8 @@
   <script src="js/utils/colorCodeData.js"></script>
   <script src="js/utils/svgDrawer.js"></script>
   <script src="js/utils/icDatabase.js"></script>
+  <script src="js/utils/amplifierData.js"></script>
+  <script src="js/utils/amplifierSvg.js"></script>
 
   <!-- 應用程式核心控制器與模組註冊表 -->
   <script src="js/main.js"></script>
@@ -97,6 +99,7 @@
   <script src="js/modules/capacitor.js"></script>
   <script src="js/modules/inductor.js"></script>
   <script src="js/modules/ledResistor.js"></script>
+  <script src="js/modules/amplifier.js"></script>
   <script src="js/modules/icPinout.js"></script>
 
   <!-- 應用程式啟動初始化 -->
