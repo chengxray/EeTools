@@ -1639,82 +1639,130 @@ html, body {
    6.8 BJT / MOSFET 放大器互動分析與模擬模組 (Transistor Amplifier Module)
    ========================================================================== */
 .amp-module-card {
-  padding: 22px;
-  gap: 20px;
+  padding: 24px;
+  gap: 22px;
+  background: #f8f4ea;
 }
 
-/* 頂部組態選擇列 */
+/* 頂部下拉式選單與快速篩選列 */
 .amp-selector-bar {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  background: #f5efe4;
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-}
-
-.amp-family-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.amp-family-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.amp-topo-pills {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.amp-topo-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 8px 6px;
   background: #ffffff;
   border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.amp-dropdown-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.amp-dropdown-field {
+  flex: 1.5;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.amp-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.amp-select-label .label-icon {
+  color: var(--primary);
+}
+
+.amp-select-wrap {
+  position: relative;
+}
+
+.amp-select-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.amp-topo-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 12px 38px 12px 15px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: #fdfbf7;
+  border: 1.5px solid var(--border-medium);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 0 1px 2px rgba(70, 55, 40, 0.04);
+}
+
+.amp-topo-select:hover {
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.amp-topo-select:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  outline: none;
+}
+
+.amp-filter-side {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.amp-family-filter {
+  display: inline-flex;
+  background: #f1eadc;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 4px;
+}
+
+.amp-filter-pill {
+  padding: 7px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
   transition: all var(--transition-normal);
 }
 
-.amp-topo-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: #fdfaf4;
-  transform: translateY(-1px);
+.amp-filter-pill:hover {
+  color: var(--text-main);
 }
 
-.amp-topo-btn.active {
+.amp-filter-pill.active {
   background: var(--primary);
-  border-color: var(--primary);
   color: #ffffff;
-  box-shadow: 0 3px 8px rgba(180, 83, 9, 0.25);
-}
-
-.amp-topo-btn .topo-code {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.amp-topo-btn .topo-title {
-  font-size: 0.74rem;
-  font-weight: 600;
-  opacity: 0.92;
-  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
 }
 
 .amp-workspace {
@@ -1723,23 +1771,32 @@ html, body {
   gap: 20px;
 }
 
-/* 組態標題橫幅 */
-.amp-topo-banner {
-  background: #fbf8f1;
+/* 純白白話重點白板卡片 (Whiteboard Explanation Card) */
+.amp-whiteboard-card {
+  background: #ffffff;
   border: 1px solid var(--border-medium);
+  border-top: 4px solid var(--primary);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
+  box-shadow: var(--shadow-md);
 }
 
-.amp-banner-top {
+.amp-wb-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0ebe0;
+}
+
+.amp-wb-title-block {
+  flex: 1;
+  min-width: 260px;
 }
 
 .amp-banner-title-row {
@@ -1747,15 +1804,15 @@ html, body {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .amp-family-badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 3px 9px;
+  border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
@@ -1773,22 +1830,24 @@ html, body {
 }
 
 .amp-topo-name {
-  font-size: 1.32rem;
+  font-size: 1.42rem;
   font-weight: 800;
   color: var(--text-main);
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 .amp-topo-en {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--text-dim);
   font-weight: 600;
 }
 
 .amp-topo-desc {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
   margin: 0;
+  line-height: 1.6;
 }
 
 .amp-banner-badges {
@@ -1799,9 +1858,9 @@ html, body {
 }
 
 .amp-meta-pill {
-  padding: 4px 12px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   border: 1px solid transparent;
 }
@@ -1819,7 +1878,7 @@ html, body {
 }
 
 .pill-region.status-ok {
-  background: rgba(5, 150, 105, 0.12);
+  background: rgba(5, 150, 105, 0.1);
   color: var(--accent-emerald);
   border-color: rgba(5, 150, 105, 0.3);
 }
@@ -1836,18 +1895,122 @@ html, body {
   border-color: rgba(220, 38, 38, 0.35);
 }
 
-.amp-terminal-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border-medium);
-  font-size: 0.82rem;
-  color: var(--text-muted);
+/* 白板核心一句話解說框 */
+.amp-wb-callout {
+  background: #ffffff;
+  border: 1.5px solid #eadfcd;
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  box-shadow: 0 2px 6px rgba(70, 55, 40, 0.04);
 }
 
-.amp-terminal-strip strong {
+.wb-callout-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.wb-callout-text {
+  font-size: 0.96rem;
+  color: #1c1917;
+  line-height: 1.72;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* 接法端點四格白板小卡 */
+.amp-terminal-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.terminal-card {
+  background: #fcfaf5;
+  border: 1px solid #e7dfd1;
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.terminal-card.tc-in {
+  border-top: 3px solid #0284c7;
+}
+
+.terminal-card.tc-out {
+  border-top: 3px solid #059669;
+}
+
+.terminal-card.tc-gnd {
+  border-top: 3px solid #78716c;
+}
+
+.terminal-card.tc-model {
+  border-top: 3px solid var(--primary);
+}
+
+.tc-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.tc-val {
+  font-size: 0.88rem;
+  font-weight: 800;
   color: var(--text-main);
+}
+
+/* 三大白話重點筆記欄 */
+.amp-wb-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wb-point-item {
+  background: #ffffff;
+  border: 1px solid #e7dfd1;
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-point-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.wb-point-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wb-point-item p {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+  margin: 0;
 }
 
 /* 電路圖與小訊號圖展示卡片 */
@@ -2543,12 +2706,16 @@ html, body {
     grid-template-columns: 1fr;
   }
 
-  .amp-selector-bar,
   .amp-diagrams-grid.mode-split,
   .amp-sim-grid,
   .amp-details-grid,
-  .amp-knowledge-grid {
+  .amp-knowledge-grid,
+  .amp-wb-points {
     grid-template-columns: 1fr;
+  }
+
+  .amp-terminal-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2594,7 +2761,21 @@ html, body {
     padding: 14px;
   }
 
-  .amp-procon-wrap {
+  .amp-whiteboard-card {
+    padding: 16px;
+  }
+
+  .amp-dropdown-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .amp-dropdown-field {
+    min-width: 0;
+  }
+
+  .amp-procon-wrap,
+  .amp-terminal-cards {
     grid-template-columns: 1fr;
   }
 

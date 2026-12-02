@@ -29,9 +29,10 @@
 
     // 模組狀態
     selectedTopoId: 'bjt-ce',
-    viewMode: 'split', // 'split' | 'schematic' | 'small-signal'
-    waveform: 'sine',  // 'sine' | 'triangle'
-    coupling: 'AC',    // 'AC' | 'DC'
+    familyFilter: 'ALL', // 'ALL' | 'BJT' | 'MOSFET'
+    viewMode: 'split',   // 'split' | 'schematic' | 'small-signal'
+    waveform: 'sine',    // 'sine' | 'triangle'
+    coupling: 'AC',      // 'AC' | 'DC'
     params: {},
     container: null,
 
@@ -57,39 +58,64 @@
     },
 
     /**
-     * 渲染外層框架 (組態選擇器 + 動態工作區掛載點 + 六大組態對照總表)
+     * 依元件篩選條件產生下拉選單選項
+     */
+    buildDropdownOptionsHtml() {
+      const topos = window.AmplifierData.TOPOLOGIES;
+      const bjtIds = ['bjt-ce', 'bjt-cc', 'bjt-cb'];
+      const mosIds = ['mos-cs', 'mos-cd', 'mos-cg'];
+      let html = '';
+
+      if (this.familyFilter === 'ALL' || this.familyFilter === 'BJT') {
+        html += `<optgroup label="BJT 雙極性電晶體 (電流控制)">`;
+        bjtIds.forEach(id => {
+          const t = topos[id];
+          html += `<option value="${t.id}" ${t.id === this.selectedTopoId ? 'selected' : ''}>${t.dropdownLabel}</option>`;
+        });
+        html += `</optgroup>`;
+      }
+
+      if (this.familyFilter === 'ALL' || this.familyFilter === 'MOSFET') {
+        html += `<optgroup label="MOSFET 場效電晶體 (電壓控制)">`;
+        mosIds.forEach(id => {
+          const t = topos[id];
+          html += `<option value="${t.id}" ${t.id === this.selectedTopoId ? 'selected' : ''}>${t.dropdownLabel}</option>`;
+        });
+        html += `</optgroup>`;
+      }
+
+      return html;
+    },
+
+    /**
+     * 渲染外層框架 (頂部下拉式選單控制列 + 動態工作區 + 六大組態對照總表)
      */
     renderShell() {
       if (!this.container) return;
-      const topos = window.AmplifierData.TOPOLOGIES;
-      const bjtList = ['bjt-ce', 'bjt-cc', 'bjt-cb'].map(id => topos[id]);
-      const mosList = ['mos-cs', 'mos-cd', 'mos-cg'].map(id => topos[id]);
 
       this.container.innerHTML = `
         <div class="calculator-card amp-module-card">
-          <!-- 頂部組態切換列 -->
+          <!-- 頂部美化下拉式選單列 -->
           <div class="amp-selector-bar">
-            <div class="amp-family-group">
-              <span class="amp-family-label">BJT 雙極性電晶體</span>
-              <div class="amp-topo-pills">
-                ${bjtList.map(t => `
-                  <button type="button" class="amp-topo-btn ${this.selectedTopoId === t.id ? 'active' : ''}" data-topo="${t.id}">
-                    <span class="topo-code">${t.code}</span>
-                    <span class="topo-title">${t.name.replace(' (射極隨耦器)', '')}</span>
-                  </button>
-                `).join('')}
+            <div class="amp-dropdown-row">
+              <div class="amp-dropdown-field">
+                <label for="amp-topo-dropdown" class="amp-select-label">
+                  <span class="label-icon">⚡</span> 選擇放大器接法組態
+                </label>
+                <div class="amp-select-wrap">
+                  <select id="amp-topo-dropdown" class="form-select amp-topo-select">
+                    ${this.buildDropdownOptionsHtml()}
+                  </select>
+                </div>
               </div>
-            </div>
 
-            <div class="amp-family-group">
-              <span class="amp-family-label">MOSFET 場效電晶體</span>
-              <div class="amp-topo-pills">
-                ${mosList.map(t => `
-                  <button type="button" class="amp-topo-btn ${this.selectedTopoId === t.id ? 'active' : ''}" data-topo="${t.id}">
-                    <span class="topo-code">${t.code}</span>
-                    <span class="topo-title">${t.name.replace(' (源極隨耦器)', '')}</span>
-                  </button>
-                `).join('')}
+              <div class="amp-filter-side">
+                <span class="amp-select-label">快速篩選元件類型</span>
+                <div class="amp-family-filter" id="amp-family-filter">
+                  <button type="button" class="amp-filter-pill ${this.familyFilter === 'ALL' ? 'active' : ''}" data-family="ALL">全部 (6)</button>
+                  <button type="button" class="amp-filter-pill ${this.familyFilter === 'BJT' ? 'active' : ''}" data-family="BJT">BJT (3)</button>
+                  <button type="button" class="amp-filter-pill ${this.familyFilter === 'MOSFET' ? 'active' : ''}" data-family="MOSFET">MOSFET (3)</button>
+                </div>
               </div>
             </div>
           </div>
@@ -139,30 +165,76 @@
         </div>
       `;
 
-      // 綁定頂部組態按鈕與對照表點擊切換
-      this.container.querySelectorAll('.amp-topo-btn, .amp-matrix-row').forEach(el => {
-        el.addEventListener('click', () => {
-          const targetId = el.dataset.topo;
+      // 綁定下拉選單變更事件
+      const dropdown = this.container.querySelector('#amp-topo-dropdown');
+      if (dropdown) {
+        dropdown.addEventListener('change', (e) => {
+          const targetId = e.target.value;
           if (!targetId || targetId === this.selectedTopoId) return;
           this.loadTopologyDefaults(targetId);
-          this.syncActiveButtons();
+          this.syncActiveControls();
           this.renderTopologyWorkspace();
+        });
+      }
+
+      // 綁定元件家族篩選按鈕
+      const filterBtns = this.container.querySelectorAll('.amp-filter-pill');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fam = btn.dataset.family;
+          if (fam === this.familyFilter) return;
+          this.familyFilter = fam;
+
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.family === fam));
+
+          // 若目前選中的組態不屬於新篩選家族，自動切到該家族第一個組態
+          const curTopo = window.AmplifierData.TOPOLOGIES[this.selectedTopoId];
+          if (fam !== 'ALL' && curTopo && curTopo.family !== fam) {
+            const firstId = fam === 'BJT' ? 'bjt-ce' : 'mos-cs';
+            this.loadTopologyDefaults(firstId);
+            this.renderTopologyWorkspace();
+          }
+
+          if (dropdown) {
+            dropdown.innerHTML = this.buildDropdownOptionsHtml();
+            dropdown.value = this.selectedTopoId;
+          }
+          this.syncActiveControls();
+        });
+      });
+
+      // 綁定底部對照表點擊切換
+      this.container.querySelectorAll('.amp-matrix-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const targetId = row.dataset.topo;
+          if (!targetId || targetId === this.selectedTopoId) return;
+          const targetTopo = window.AmplifierData.TOPOLOGIES[targetId];
+          if (this.familyFilter !== 'ALL' && targetTopo && targetTopo.family !== this.familyFilter) {
+            this.familyFilter = 'ALL';
+            filterBtns.forEach(b => b.classList.toggle('active', b.dataset.family === 'ALL'));
+            if (dropdown) dropdown.innerHTML = this.buildDropdownOptionsHtml();
+          }
+          this.loadTopologyDefaults(targetId);
+          this.syncActiveControls();
+          this.renderTopologyWorkspace();
+          this.container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
     },
 
-    syncActiveButtons() {
+    syncActiveControls() {
       if (!this.container) return;
-      this.container.querySelectorAll('.amp-topo-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.topo === this.selectedTopoId);
-      });
+      const dropdown = this.container.querySelector('#amp-topo-dropdown');
+      if (dropdown && dropdown.value !== this.selectedTopoId) {
+        dropdown.value = this.selectedTopoId;
+      }
       this.container.querySelectorAll('.amp-matrix-row').forEach(row => {
         row.classList.toggle('active-row', row.dataset.topo === this.selectedTopoId);
       });
     },
 
     /**
-     * 渲染當前選中組態的完整介面 (標題卡 + 電路圖/小訊號圖 + 模擬面板 + 特性資料)
+     * 渲染當前選中組態的完整介面 (純白白話重點白板 + 電路圖/小訊號圖 + 模擬面板 + 特性資料)
      */
     renderTopologyWorkspace() {
       const ws = this.container.querySelector('#amp-workspace');
@@ -173,12 +245,12 @@
       const sliders = this.getSliderConfigs(topo);
 
       ws.innerHTML = `
-        <!-- 1. 組態摘要橫幅 -->
-        <div class="amp-topo-banner">
-          <div class="amp-banner-top">
-            <div>
+        <!-- 1. 純白白話重點解說白板 (Whiteboard Explanation Card) -->
+        <div class="amp-whiteboard-card">
+          <div class="amp-wb-header">
+            <div class="amp-wb-title-block">
               <div class="amp-banner-title-row">
-                <span class="amp-family-badge ${isBjt ? 'badge-bjt' : 'badge-mos'}">${topo.family}</span>
+                <span class="amp-family-badge ${isBjt ? 'badge-bjt' : 'badge-mos'}">${topo.family} · ${topo.code}</span>
                 <h3 class="amp-topo-name">${topo.name}</h3>
                 <span class="amp-topo-en font-mono">${topo.enName}</span>
               </div>
@@ -192,11 +264,43 @@
             </div>
           </div>
 
-          <div class="amp-terminal-strip">
-            <span><strong>輸入端：</strong>${topo.terminals.input}</span>
-            <span><strong>輸出端：</strong>${topo.terminals.output}</span>
-            <span><strong>交流共地端：</strong>${topo.terminals.common}</span>
-            <span><strong>等效模型：</strong>${topo.modelName}</span>
+          <!-- 一句話白話看懂 -->
+          <div class="amp-wb-callout">
+            <div class="wb-callout-tag">📝 白話重點白板 — 一句話看懂</div>
+            <p class="wb-callout-text">${topo.plainSummary}</p>
+          </div>
+
+          <!-- 接法三端點視覺卡片 -->
+          <div class="amp-terminal-cards">
+            <div class="terminal-card tc-in">
+              <span class="tc-label">訊號從哪進（輸入端）</span>
+              <strong class="tc-val">${topo.terminals.input}</strong>
+            </div>
+            <div class="terminal-card tc-out">
+              <span class="tc-label">放大從哪出（輸出端）</span>
+              <strong class="tc-val">${topo.terminals.output}</strong>
+            </div>
+            <div class="terminal-card tc-gnd">
+              <span class="tc-label">交流參考點（共用端）</span>
+              <strong class="tc-val">${topo.terminals.common}</strong>
+            </div>
+            <div class="terminal-card tc-model">
+              <span class="tc-label">小訊號等效模型</span>
+              <strong class="tc-val">${topo.modelName}</strong>
+            </div>
+          </div>
+
+          <!-- 三大白話關鍵筆記 -->
+          <div class="amp-wb-points">
+            ${topo.whiteboardPoints.map((pt, idx) => `
+              <div class="wb-point-item">
+                <div class="wb-point-head">
+                  <span class="wb-point-num">${idx + 1}</span>
+                  <strong>${pt.title}</strong>
+                </div>
+                <p>${pt.text}</p>
+              </div>
+            `).join('')}
           </div>
         </div>
 
