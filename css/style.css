@@ -249,6 +249,8 @@ html, body {
 /* 主內容工作區 (Main Stage) */
 .app-main {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   margin-left: var(--sidebar-width);
   min-height: 100vh;
   display: flex;
@@ -346,6 +348,12 @@ html, body {
 /* ==========================================================================
    3. 模組通用卡片與分頁樣式 (Cards & Tabs)
    ========================================================================== */
+.module-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .calculator-card {
   background: var(--bg-card);
   border: 1px solid var(--border-medium);
@@ -354,6 +362,9 @@ html, body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 /* 頂部分頁切換按鈕 */
@@ -1351,6 +1362,8 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 14px;
   font-weight: 700;
   font-size: 0.88rem;
@@ -1663,7 +1676,8 @@ html, body {
 
 .amp-dropdown-field {
   flex: 1.5;
-  min-width: 280px;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1685,6 +1699,9 @@ html, body {
 
 .amp-select-wrap {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .amp-select-wrap::after {
@@ -1701,6 +1718,8 @@ html, body {
 
 .amp-topo-select {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   appearance: none;
   -webkit-appearance: none;
   padding: 12px 38px 12px 15px;
@@ -1711,6 +1730,9 @@ html, body {
   border: 1.5px solid var(--border-medium);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   transition: all var(--transition-normal);
   box-shadow: 0 1px 2px rgba(70, 55, 40, 0.04);
 }
@@ -1769,6 +1791,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* 純白白話重點白板卡片 (Whiteboard Explanation Card) */
@@ -1782,6 +1806,8 @@ html, body {
   flex-direction: column;
   gap: 18px;
   box-shadow: var(--shadow-md);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-wb-header {
@@ -1796,7 +1822,7 @@ html, body {
 
 .amp-wb-title-block {
   flex: 1;
-  min-width: 260px;
+  min-width: 0;
 }
 
 .amp-banner-title-row {
@@ -2023,6 +2049,8 @@ html, body {
   flex-direction: column;
   gap: 14px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-diagrams-toolbar {
@@ -2144,6 +2172,11 @@ html, body {
   display: none;
 }
 
+.amp-diagram-pane {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .amp-svg-box {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -2152,6 +2185,8 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
 }
 
 .amp-schematic-svg {
@@ -2164,9 +2199,11 @@ html, body {
 /* 互動放大模擬兩欄網格 */
 .amp-sim-grid {
   display: grid;
-  grid-template-columns: minmax(290px, 0.92fr) minmax(380px, 1.25fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
   gap: 18px;
   align-items: start;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-controls-card,
@@ -2180,6 +2217,8 @@ html, body {
   flex-direction: column;
   gap: 14px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-mini-btn {
@@ -2441,8 +2480,10 @@ html, body {
 /* 特性評級與公式推導兩欄 */
 .amp-details-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 0.9fr) minmax(340px, 1.3fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
   gap: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-ratings-list {
@@ -2552,13 +2593,15 @@ html, body {
 /* 優缺點與避坑指南兩欄 */
 .amp-knowledge-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-procon-wrap {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -2616,6 +2659,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .amp-section-head {
@@ -2634,7 +2679,10 @@ html, body {
 }
 
 .amp-matrix-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: #ffffff;
@@ -2691,7 +2739,7 @@ html, body {
   }
 
   .app-content {
-    padding: 20px 16px;
+    padding: 18px 14px;
   }
 
   .mode-panel {
@@ -2703,7 +2751,7 @@ html, body {
   }
 
   .ic-main-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .amp-diagrams-grid.mode-split,
@@ -2711,7 +2759,7 @@ html, body {
   .amp-details-grid,
   .amp-knowledge-grid,
   .amp-wb-points {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .amp-terminal-cards {
@@ -2731,56 +2779,222 @@ html, body {
 
   .app-main {
     margin-left: 0;
+    width: 100%;
+    min-width: 0;
   }
 
   .sidebar-toggle-btn {
     display: flex;
+    flex-shrink: 0;
   }
 
   .app-header {
-    padding: 0 16px;
+    height: auto;
+    min-height: 60px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .header-left {
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .header-titles {
+    min-width: 0;
+  }
+
+  .header-title {
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  .header-subtitle {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .header-right {
+    display: none;
+  }
+
+  .app-content {
+    padding: 14px 10px;
+  }
+
+  .tabs-header {
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    min-width: 45%;
+    padding: 10px 10px;
+    font-size: 0.84rem;
   }
 
   .bands-dropdown-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .units-table-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ic-search-row {
     flex-direction: column;
   }
 
+  .ic-search-wrap,
+  .ic-dropdown-wrap {
+    min-width: 0;
+  }
+
   .ic-table-scroll-wrap {
     max-height: 320px;
   }
 
+  /* 放大器模組手機版優化 */
   .amp-module-card {
-    padding: 14px;
+    padding: 12px;
+    gap: 14px;
   }
 
-  .amp-whiteboard-card {
-    padding: 16px;
+  .amp-selector-bar {
+    padding: 14px;
   }
 
   .amp-dropdown-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
-  .amp-dropdown-field {
+  .amp-dropdown-field,
+  .amp-filter-side {
+    width: 100%;
     min-width: 0;
+  }
+
+  .amp-topo-select {
+    font-size: 0.86rem;
+    padding: 10px 34px 10px 12px;
+  }
+
+  .amp-family-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .amp-filter-pill {
+    padding: 7px 6px;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  .amp-whiteboard-card {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .amp-topo-name {
+    font-size: 1.18rem;
+  }
+
+  .amp-topo-en {
+    font-size: 0.78rem;
+  }
+
+  .amp-topo-desc {
+    font-size: 0.85rem;
+  }
+
+  .amp-meta-pill {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .amp-wb-callout {
+    padding: 12px 14px;
+  }
+
+  .wb-callout-text {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .amp-diagrams-card,
+  .amp-controls-card,
+  .amp-scope-card,
+  .amp-info-card,
+  .amp-matrix-section {
+    padding: 14px;
+  }
+
+  .amp-diagrams-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .amp-view-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .amp-view-btn {
+    padding: 7px 4px;
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .amp-bypass-toggle {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .amp-signal-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .amp-opt-group .radio-pill-group.compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .amp-opt-group .radio-pill span {
+    text-align: center;
+  }
+
+  .amp-metric-box .metric-value {
+    font-size: 1.05rem;
+    word-break: break-word;
   }
 
   .amp-procon-wrap,
   .amp-terminal-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .qpoint-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .amp-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .amp-view-btn {
+    font-size: 0.7rem;
+    padding: 6px 2px;
   }
 }
 
